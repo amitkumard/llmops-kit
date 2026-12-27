@@ -1,0 +1,24 @@
+name: llm-release
+on:
+  pull_request:
+    paths: ["releases/**", "llmops/**", "evals/**", "config/**"]
+permissions:
+  contents: read
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Unit tests
+        run: python -m unittest discover -s tests
+      - name: Eval gate for every changed release
+        env:
+          BASE: ${{ github.base_ref }}
+        run: |
+          for f in $(git diff --name-only --diff-filter=AM "origin/$BASE" -- 'releases/*.json'); do
+            python -m llmops.evals --release "$(basename "$f" .json)" --baseline support-v1
+          done

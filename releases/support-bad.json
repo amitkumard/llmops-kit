@@ -1,0 +1,10 @@
+{
+  "name": "support-bad",
+  "system_prompt": "You are a support assistant for Acme. Answer in two sentences or fewer. If unsure, hand over to a person.",
+  "routes": {
+    "small": [["primary", "small-model"], ["backup", "small-model-b"]],
+    "strong": [["primary", "strong-model"], ["backup", "strong-model-b"]]
+  },
+  "max_tokens": 200,
+  "temperature": 0.0
+}

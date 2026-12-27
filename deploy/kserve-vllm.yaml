@@ -1,0 +1,37 @@
+# Needs KServe (Standard mode), KEDA, and Prometheus scraping the pods.
+# Replace the model, the Prometheus address and the resources with your own.
+apiVersion: serving.kserve.io/v1beta1
+kind: InferenceService
+metadata:
+  name: support-llm
+  annotations:
+    serving.kserve.io/deploymentMode: "Standard"
+    serving.kserve.io/autoscalerClass: "keda"
+    serving.kserve.io/enable-prometheus-scraping: "true"
+    prometheus.io/scrape: "true"
+    prometheus.io/path: "/metrics"
+    prometheus.io/port: "8080"
+spec:
+  predictor:
+    minReplicas: 2
+    maxReplicas: 6
+    model:
+      modelFormat:
+        name: huggingface
+      args:
+        - --model_name=support-llm
+      storageUri: "hf://YOUR_ORG/YOUR_MODEL"
+      resources:
+        requests: { cpu: "4", memory: 24Gi, nvidia.com/gpu: "1" }
+        limits: { cpu: "8", memory: 32Gi, nvidia.com/gpu: "1" }
+    autoScaling:
+      metrics:
+        - type: External
+          external:
+            metric:
+              backend: "prometheus"
+              serverAddress: "http://prometheus.monitoring.svc.cluster.local:9090"
+              query: sum(vllm:num_requests_running{model_name="support-llm"}) + sum(vllm:num_requests_waiting{model_name="support-llm"})
+            target:
+              type: AverageValue      # confirm your KServe version accepts this; its docs show "Value"
+              averageValue: "8"       # about 70% of the concurrency you measured per replica

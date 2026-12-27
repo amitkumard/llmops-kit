@@ -1,0 +1,31 @@
+# llm_* metrics are ones YOUR gateway exports (see metrics.py). vllm:* metrics come from vLLM.
+groups:
+  - name: llm-app
+    rules:
+      - alert: LLMErrorBudgetBurn
+        expr: |
+          sum(rate(llm_requests_total{outcome="error"}[1h])) / sum(rate(llm_requests_total[1h])) > 14.4 * 0.005
+          and
+          sum(rate(llm_requests_total{outcome="error"}[5m])) / sum(rate(llm_requests_total[5m])) > 14.4 * 0.005
+        labels: { severity: page }
+        annotations: { summary: "Error budget burning 14x too fast", runbook: "runbooks/provider-outage.md" }
+      - alert: LLMCostSpike
+        expr: sum(rate(llm_cost_usd_total[1h])) > 2 * sum(rate(llm_cost_usd_total[1h] offset 1d))
+        for: 15m
+        labels: { severity: ticket }
+        annotations: { summary: "Spend is twice yesterday's rate", runbook: "runbooks/cost-spike.md" }
+      - alert: VLLMQueueing
+        expr: avg(vllm:num_requests_waiting) > 5
+        for: 5m
+        labels: { severity: ticket }
+        annotations: { summary: "Requests are queueing for GPUs" }
+      - alert: VLLMKVCacheFull
+        expr: max(vllm:kv_cache_usage_perc) > 0.95
+        for: 5m
+        labels: { severity: ticket }
+        annotations: { summary: "KV cache nearly full; expect preemptions" }
+      - alert: SlowFirstToken
+        expr: histogram_quantile(0.95, sum by (le) (rate(vllm:time_to_first_token_seconds_bucket[5m]))) > 1.5
+        for: 10m
+        labels: { severity: ticket }
+        annotations: { summary: "p95 time to first token above 1.5 s" }

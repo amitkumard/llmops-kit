@@ -1,0 +1,9 @@
+{
+  "note": "ILLUSTRATIVE prices. Replace with your provider's current price list.",
+  "usd_per_million_tokens": {
+    "small-model":    {"input": 0.20, "output": 0.80},
+    "small-model-b":  {"input": 0.25, "output": 1.00},
+    "strong-model":   {"input": 3.00, "output": 15.00},
+    "strong-model-b": {"input": 2.50, "output": 10.00}
+  }
+}

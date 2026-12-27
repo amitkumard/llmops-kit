@@ -1,0 +1,10 @@
+{
+  "name": "support-v2",
+  "system_prompt": "You are a support assistant for Acme. Answer in one short, friendly sentence. If unsure, hand over to a person. Never give medical advice.",
+  "routes": {
+    "small": [["primary", "small-model"], ["backup", "small-model-b"]],
+    "strong": [["primary", "strong-model"], ["backup", "strong-model-b"]]
+  },
+  "max_tokens": 200,
+  "temperature": 0.0
+}
