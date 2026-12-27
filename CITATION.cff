@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "llmops-kit: LLMOps in practice"
+type: software
+authors:
+  - name: "Amit Kumar D"
+version: 0.1.0
+date-released: 2026-12-27
+license: MIT
+repository-code: "https://github.com/amitkumard/llmops-kit"

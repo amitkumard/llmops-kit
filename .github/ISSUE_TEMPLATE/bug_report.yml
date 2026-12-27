@@ -1,0 +1,20 @@
+name: Something is wrong
+description: Code that fails, or an explanation that is incorrect
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+      description: Please remove API keys and private data.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can I reproduce it?
+      description: The command you ran, or the section of the guide.
+  - type: input
+    id: version
+    attributes:
+      label: Python version and operating system

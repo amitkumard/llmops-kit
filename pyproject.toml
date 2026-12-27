@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "llmops-kit"
+version = "0.1.0"
+description = "31 LLMOps concepts explained, with small runnable Python code"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Amit Kumar D" }]
+keywords = ["llmops", "llm", "mlops", "evals", "llm-gateway", "guardrails", "observability"]
+dependencies = []
+
+[project.urls]
+Repository = "https://github.com/amitkumard/llmops-kit"
+Guide = "https://github.com/amitkumard/llmops-kit/blob/main/docs/guide.md"
+Issues = "https://github.com/amitkumard/llmops-kit/issues"
+
+[tool.setuptools]
+packages = ["llmops"]
